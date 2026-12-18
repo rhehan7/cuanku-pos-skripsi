@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Android 11 ke bawah: izin Bluetooth lama, diberikan saat pasang aplikasi -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- Android 12 ke atas: izin "Perangkat di sekitar" (diminta saat pertama memakai printer).
+         CONNECT = menyambung ke printer; SCAN = mencari printer di sekitar (halaman Pilih Printer, [Cari]).
+         "neverForLocation": pencarian tidak dipakai untuk menentukan lokasi, jadi Android tidak meminta izin lokasi. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="s" />
+    <!-- Android 11 ke bawah: Android mewajibkan izin lokasi (dan Lokasi menyala) untuk mencari perangkat Bluetooth.
+         Hanya diminta saat [Cari] ditekan; tidak berlaku di Android 12 ke atas (maxSdkVersion 30). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30" />
+</manifest>

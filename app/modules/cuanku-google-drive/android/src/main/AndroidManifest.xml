@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Tanpa izin tambahan: izin Google Drive diminta lewat Google Play services (layar izin Google), unggahan memakai
+         izin internet yang sudah ada di aplikasi. -->
+</manifest>

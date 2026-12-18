@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Untuk tombol [Izinkan] baterai "Tanpa batasan" (Log Q-420): membuka dialog izin Android langsung, sekali ketuk.
+         Aman untuk APK yang dipasang manual (UAT/pilot); bila kelak masuk Play Store, aturan Google untuk izin ini perlu
+         ditinjau (hanya aplikasi dengan alasan kuat yang boleh memakainya). -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+</manifest>

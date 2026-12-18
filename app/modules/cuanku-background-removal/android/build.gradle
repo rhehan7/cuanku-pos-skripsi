@@ -1,0 +1,24 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'id.cuanku'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.cuankubackgroundremoval"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // Hapus latar foto produk di HP (Log Q-274): ML Kit Subject Segmentation lewat Google Play services. Modelnya tidak
+  // dibawa di aplikasi (±200 KB saja); diunduh Play services sekali saat pertama dibutuhkan. Versi masih beta (dicek
+  // 18/11/2026 di dokumentasi ML Kit); periksa versi terbaru saat build pertama
+  implementation 'com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1'
+  // ModuleInstallClient (memeriksa / meminta unduhan model lebih awal) dan GoogleApiAvailability (HP tanpa layanan Google)
+  implementation 'com.google.android.gms:play-services-base:18.5.0'
+}

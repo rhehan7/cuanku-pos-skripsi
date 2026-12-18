@@ -1,0 +1,22 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'id.cuanku'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.cuankugoogledrive"
+  defaultConfig {
+    versionCode 1
+    versionName '1.0.0'
+  }
+}
+
+dependencies {
+  // Izin Google Drive "hanya file buatan Cuanku" (drive.file) lewat AuthorizationClient Google Identity Services (Log Q-380;
+  // pemilik setuju memasang pustaka ini 27/11/2026). Versi mengikuti dokumentasi resmi developer.android.com/identity/authorization
+  // (dicek 27/11/2026); ukuran tambahan APK diukur saat build dan dicatat di Log
+  implementation 'com.google.android.gms:play-services-auth:21.5.1'
+}

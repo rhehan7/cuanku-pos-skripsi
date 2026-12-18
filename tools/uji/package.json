@@ -1,0 +1,11 @@
+{
+  "name": "cuanku-uji",
+  "private": true,
+  "description": "Uji alur aplikasi (pratinjau web di Metro 8081) dengan Chrome headless; jalankan: node uji.mjs <nama uji...> | semua",
+  "scripts": {
+    "uji": "node uji.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

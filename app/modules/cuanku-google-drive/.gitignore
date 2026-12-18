@@ -1,0 +1,4 @@
+# Hasil build Gradle modul (dibuat ulang setiap build Android), tidak di-commit
+android/build/
+android/.gradle/
+android/.cxx/

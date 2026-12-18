@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import puppeteer from 'puppeteer-core';
+const [src, out, x, y, w, h] = process.argv.slice(2);
+const b64 = fs.readFileSync(src).toString('base64');
+const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+const page = await browser.newPage();
+await page.setViewport({ width: +w, height: +h, deviceScaleFactor: 3 });
+await page.setContent(`<body style="margin:0;overflow:hidden"><img src="data:image/jpeg;base64,${b64}" style="position:absolute;left:${-x}px;top:${-y}px;image-rendering:pixelated"></body>`);
+await page.screenshot({ path: out });
+await browser.close();

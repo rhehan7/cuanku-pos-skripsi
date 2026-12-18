@@ -1,0 +1,24 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Android 11+ menyembunyikan aplikasi lain dari pemeriksaan "terpasang atau tidak" kecuali disebut di sini (package
+         visibility). Hanya empat aplikasi tujuan pilihan pemilik (Log Q-344 (3)), bukan izin melihat semua aplikasi. -->
+    <queries>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+        <package android:name="org.telegram.messenger" />
+        <package android:name="com.google.android.apps.docs" />
+    </queries>
+
+    <application>
+        <!-- Memberi aplikasi tujuan izin baca sementara ke satu file (content://), tanpa izin penyimpanan. Kelas turunan
+             sendiri supaya tidak bentrok dengan FileProvider milik pustaka lain (expo-sharing, expo-file-system). -->
+        <provider
+            android:name="expo.modules.cuankushare.CuankuShareFileProvider"
+            android:authorities="${applicationId}.cuankushare"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/cuanku_share_paths" />
+        </provider>
+    </application>
+</manifest>

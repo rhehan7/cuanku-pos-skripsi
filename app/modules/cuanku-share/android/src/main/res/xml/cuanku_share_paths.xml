@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folder aplikasi yang boleh dibagikan lewat FileProvider: cache (file cadangan untuk dikirim, gambar nota) dan folder
+     dokumen aplikasi (cadangan yang disimpan). Tidak termasuk database. -->
+<paths>
+    <cache-path name="cache" path="." />
+    <files-path name="cadangan" path="cadangan/" />
+</paths>
